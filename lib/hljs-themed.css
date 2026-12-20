@@ -1,0 +1,35 @@
+/* highlight.js github + github-dark, scoped by resolved theme */
+:root[data-md-resolved="light"] pre code.hljs{display:block;overflow-x:auto;padding:1em}
+:root[data-md-resolved="light"] code.hljs{padding:3px 5px}
+:root[data-md-resolved="light"] .hljs{color:#24292e;background:#fff}
+:root[data-md-resolved="light"] .hljs-doctag, :root[data-md-resolved="light"] .hljs-keyword, :root[data-md-resolved="light"] .hljs-meta .hljs-keyword, :root[data-md-resolved="light"] .hljs-template-tag, :root[data-md-resolved="light"] .hljs-template-variable, :root[data-md-resolved="light"] .hljs-type, :root[data-md-resolved="light"] .hljs-variable.language_{color:#d73a49}
+:root[data-md-resolved="light"] .hljs-title, :root[data-md-resolved="light"] .hljs-title.class_, :root[data-md-resolved="light"] .hljs-title.class_.inherited__, :root[data-md-resolved="light"] .hljs-title.function_{color:#6f42c1}
+:root[data-md-resolved="light"] .hljs-attr, :root[data-md-resolved="light"] .hljs-attribute, :root[data-md-resolved="light"] .hljs-literal, :root[data-md-resolved="light"] .hljs-meta, :root[data-md-resolved="light"] .hljs-number, :root[data-md-resolved="light"] .hljs-operator, :root[data-md-resolved="light"] .hljs-selector-attr, :root[data-md-resolved="light"] .hljs-selector-class, :root[data-md-resolved="light"] .hljs-selector-id, :root[data-md-resolved="light"] .hljs-variable{color:#005cc5}
+:root[data-md-resolved="light"] .hljs-meta .hljs-string, :root[data-md-resolved="light"] .hljs-regexp, :root[data-md-resolved="light"] .hljs-string{color:#032f62}
+:root[data-md-resolved="light"] .hljs-built_in, :root[data-md-resolved="light"] .hljs-symbol{color:#e36209}
+:root[data-md-resolved="light"] .hljs-code, :root[data-md-resolved="light"] .hljs-comment, :root[data-md-resolved="light"] .hljs-formula{color:#6a737d}
+:root[data-md-resolved="light"] .hljs-name, :root[data-md-resolved="light"] .hljs-quote, :root[data-md-resolved="light"] .hljs-selector-pseudo, :root[data-md-resolved="light"] .hljs-selector-tag{color:#22863a}
+:root[data-md-resolved="light"] .hljs-subst{color:#24292e}
+:root[data-md-resolved="light"] .hljs-section{color:#005cc5;font-weight:700}
+:root[data-md-resolved="light"] .hljs-bullet{color:#735c0f}
+:root[data-md-resolved="light"] .hljs-emphasis{color:#24292e;font-style:italic}
+:root[data-md-resolved="light"] .hljs-strong{color:#24292e;font-weight:700}
+:root[data-md-resolved="light"] .hljs-addition{color:#22863a;background-color:#f0fff4}
+:root[data-md-resolved="light"] .hljs-deletion{color:#b31d28;background-color:#ffeef0}
+:root[data-md-resolved="dark"] pre code.hljs{display:block;overflow-x:auto;padding:1em}
+:root[data-md-resolved="dark"] code.hljs{padding:3px 5px}
+:root[data-md-resolved="dark"] .hljs{color:#c9d1d9;background:#0d1117}
+:root[data-md-resolved="dark"] .hljs-doctag, :root[data-md-resolved="dark"] .hljs-keyword, :root[data-md-resolved="dark"] .hljs-meta .hljs-keyword, :root[data-md-resolved="dark"] .hljs-template-tag, :root[data-md-resolved="dark"] .hljs-template-variable, :root[data-md-resolved="dark"] .hljs-type, :root[data-md-resolved="dark"] .hljs-variable.language_{color:#ff7b72}
+:root[data-md-resolved="dark"] .hljs-title, :root[data-md-resolved="dark"] .hljs-title.class_, :root[data-md-resolved="dark"] .hljs-title.class_.inherited__, :root[data-md-resolved="dark"] .hljs-title.function_{color:#d2a8ff}
+:root[data-md-resolved="dark"] .hljs-attr, :root[data-md-resolved="dark"] .hljs-attribute, :root[data-md-resolved="dark"] .hljs-literal, :root[data-md-resolved="dark"] .hljs-meta, :root[data-md-resolved="dark"] .hljs-number, :root[data-md-resolved="dark"] .hljs-operator, :root[data-md-resolved="dark"] .hljs-selector-attr, :root[data-md-resolved="dark"] .hljs-selector-class, :root[data-md-resolved="dark"] .hljs-selector-id, :root[data-md-resolved="dark"] .hljs-variable{color:#79c0ff}
+:root[data-md-resolved="dark"] .hljs-meta .hljs-string, :root[data-md-resolved="dark"] .hljs-regexp, :root[data-md-resolved="dark"] .hljs-string{color:#a5d6ff}
+:root[data-md-resolved="dark"] .hljs-built_in, :root[data-md-resolved="dark"] .hljs-symbol{color:#ffa657}
+:root[data-md-resolved="dark"] .hljs-code, :root[data-md-resolved="dark"] .hljs-comment, :root[data-md-resolved="dark"] .hljs-formula{color:#8b949e}
+:root[data-md-resolved="dark"] .hljs-name, :root[data-md-resolved="dark"] .hljs-quote, :root[data-md-resolved="dark"] .hljs-selector-pseudo, :root[data-md-resolved="dark"] .hljs-selector-tag{color:#7ee787}
+:root[data-md-resolved="dark"] .hljs-subst{color:#c9d1d9}
+:root[data-md-resolved="dark"] .hljs-section{color:#1f6feb;font-weight:700}
+:root[data-md-resolved="dark"] .hljs-bullet{color:#f2cc60}
+:root[data-md-resolved="dark"] .hljs-emphasis{color:#c9d1d9;font-style:italic}
+:root[data-md-resolved="dark"] .hljs-strong{color:#c9d1d9;font-weight:700}
+:root[data-md-resolved="dark"] .hljs-addition{color:#aff5b4;background-color:#033a16}
+:root[data-md-resolved="dark"] .hljs-deletion{color:#ffdcd7;background-color:#67060c}

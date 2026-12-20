@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Markdown Reader",
+  "version": "1.0.0",
+  "description": "Renders Markdown (.md) files as nicely formatted HTML with syntax highlighting, a table of contents, and light/dark themes.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "<all_urls>",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*.md",
+        "file:///*.markdown",
+        "file:///*.mkd",
+        "*://*/*.md",
+        "*://*/*.markdown"
+      ],
+      "js": [
+        "lib/marked.min.js",
+        "lib/purify.min.js",
+        "lib/highlight.min.js",
+        "content.js"
+      ],
+      "css": [
+        "lib/hljs-themed.css",
+        "viewer.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "markdown-reader@abhijit.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

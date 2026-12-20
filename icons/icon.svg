@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="#0969da"/>
+  <rect x="26" y="40" width="76" height="52" rx="8" fill="#ffffff"/>
+  <!-- "M" mark -->
+  <path d="M38 80V52h7l8 11 8-11h7v28h-7V63l-8 10-8-10v17z" fill="#0969da"/>
+  <!-- down arrow (markdown logo style) -->
+  <path d="M84 52h7v14h5l-8.5 11L79 66h5z" fill="#0969da"/>
+</svg>
