@@ -52,11 +52,21 @@
     dirtyHtml = "<pre>" + escapeHtml(rawText) + "</pre>";
   }
 
-  // --- Sanitize ---
-  const cleanHtml =
-    typeof DOMPurify !== "undefined"
-      ? DOMPurify.sanitize(dirtyHtml, { USE_PROFILES: { html: true } })
-      : dirtyHtml;
+  // --- Sanitize into a DOM fragment (avoids assigning to innerHTML) ---
+  function sanitizedFragment() {
+    if (typeof DOMPurify !== "undefined") {
+      return DOMPurify.sanitize(dirtyHtml, {
+        USE_PROFILES: { html: true },
+        RETURN_DOM_FRAGMENT: true,
+      });
+    }
+    // DOMPurify is bundled so this is a defensive fallback only.
+    const frag = document.createDocumentFragment();
+    const pre = document.createElement("pre");
+    pre.textContent = rawText;
+    frag.appendChild(pre);
+    return frag;
+  }
 
   // --- Derive a title from the first H1 or the filename ---
   const fileName = decodeURIComponent(
@@ -100,19 +110,33 @@
     darkMedia.addEventListener("change", applyResolvedTheme);
   }
 
-  document.body.innerHTML = "";
+  document.body.replaceChildren();
 
   const toolbar = document.createElement("div");
   toolbar.className = "mdr-toolbar";
-  toolbar.innerHTML = `
-    <span class="mdr-filename" title="${escapeHtml(location.href)}">${escapeHtml(
-    fileName
-  )}</span>
-    <div class="mdr-actions">
-      <button class="mdr-btn" id="mdr-toc-toggle" title="Toggle table of contents" aria-label="Toggle table of contents">☰</button>
-      <button class="mdr-btn" id="mdr-width-toggle" title="Toggle wide / narrow layout" aria-label="Toggle wide / narrow layout">↔</button>
-      <button class="mdr-btn" id="mdr-theme-toggle" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">🌓</button>
-    </div>`;
+
+  const filenameSpan = document.createElement("span");
+  filenameSpan.className = "mdr-filename";
+  filenameSpan.title = location.href;
+  filenameSpan.textContent = fileName;
+
+  const actions = document.createElement("div");
+  actions.className = "mdr-actions";
+
+  function makeBtn(id, label) {
+    const b = document.createElement("button");
+    b.className = "mdr-btn";
+    b.id = id;
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    return b;
+  }
+  actions.appendChild(makeBtn("mdr-toc-toggle", "Toggle table of contents"));
+  actions.appendChild(makeBtn("mdr-width-toggle", "Toggle wide / narrow layout"));
+  actions.appendChild(makeBtn("mdr-theme-toggle", "Toggle light/dark theme"));
+
+  toolbar.appendChild(filenameSpan);
+  toolbar.appendChild(actions);
 
   const layout = document.createElement("div");
   layout.className = "mdr-layout";
@@ -123,7 +147,7 @@
 
   const article = document.createElement("article");
   article.className = "markdown-body mdr-content";
-  article.innerHTML = cleanHtml;
+  article.appendChild(sanitizedFragment());
 
   // Backdrop shown behind the TOC drawer on mobile.
   const backdrop = document.createElement("div");
