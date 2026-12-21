@@ -1,0 +1,44 @@
+Thanks for reviewing. Summary of how this add-on works and notes on the validator warnings.
+
+WHAT IT DOES
+This add-on renders raw Markdown documents (.md / .markdown) as formatted HTML.
+A content script matches Markdown URLs, confirms the document is raw Markdown
+(plain-text / text/markdown content type, body is a single <pre>), parses it,
+sanitizes the result, and replaces the page with the rendered output plus a
+small toolbar (table of contents, theme, and width toggles). It does nothing
+on ordinary web pages.
+
+PRIVACY / NETWORK
+The add-on runs entirely locally. It makes NO network requests, uses no
+analytics or remote code, and collects or transmits NO user data. This is
+declared in the manifest as data_collection_permissions: { required: ["none"] }.
+
+PERMISSIONS
+- <all_urls>: used only so the content script can detect and render Markdown
+  documents (file:// and http/https). No other page data is read or sent.
+- storage / localStorage: stores only UI preferences (theme, layout width,
+  table-of-contents visibility) on the user's own machine.
+
+THIRD-PARTY LIBRARIES (under lib/, UNMODIFIED upstream release builds)
+- lib/marked.min.js     marked 12.0.2       https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js
+- lib/purify.min.js     DOMPurify 3.0.11    https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.11/purify.min.js
+- lib/highlight.min.js  highlight.js 11.9.0 https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js
+lib/hljs-themed.css is highlight.js 11.9.0's github + github-dark themes with
+each selector prefixed by :root[data-md-resolved="light|dark"] so the two
+themes do not collide; no declarations were otherwise changed.
+
+ABOUT THE "unsafe innerHTML" WARNINGS
+The two innerHTML warnings are inside the unmodified libraries
+(lib/purify.min.js and lib/highlight.min.js), not in my code. My own content
+script contains no innerHTML assignments: the UI is built with DOM APIs, and
+parsed Markdown is inserted as a sanitized DocumentFragment via
+DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true }). All Markdown-derived
+HTML is sanitized with DOMPurify before it reaches the page.
+
+HOW TO TEST
+1. Install the add-on.
+2. Open any Markdown file over http/https, or enable file:// access
+   (about:addons -> this add-on -> Permissions) and open a local .md file.
+   (A sample.md is included in the source repository.)
+3. The raw text is replaced with rendered HTML; use the toolbar icons to toggle
+   the table of contents, theme, and reading width.
