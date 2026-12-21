@@ -3,6 +3,7 @@
   "name": "Markdown Reader",
   "version": "1.0.0",
   "description": "Renders Markdown (.md) files as nicely formatted HTML with syntax highlighting, a table of contents, and light/dark themes.",
+  "author": "Abhijit",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
